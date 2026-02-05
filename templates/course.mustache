@@ -1,0 +1,52 @@
+<header class="kings-course-header">
+    <nav class="kings-course-nav">
+        <a href="{{courseurl}}" class="kings-nav-link active">Course</a>
+        <a href="{{courseurl}}" class="kings-nav-link">Getting started</a>
+        <a href="{{completionurl}}" class="kings-nav-link">Completion</a>
+        <a href="{{participantsurl}}" class="kings-nav-link">Participants</a>
+        <a href="{{gradesurl}}" class="kings-nav-link">Checklist</a>
+    </nav>
+</header>
+<div class="kings-course-content container-fluid">
+    <div class="mt-3"><h2>{{coursename}}</h2></div>
+    <div class="kings-course-info">
+        <span class="kings-info-icon" aria-hidden="true">ℹ</span>
+        <div>This course starts on Monday. You can view all of the course content now, but you will only be able to access the discussion forums on the scheduled day from 00:05 UTC*.</div>
+    </div>
+    <div class="row">
+        <div class="col-lg-9">
+            <h3 class="kings-lessons-title">Lessons</h3>
+            <div class="kings-lessons-grid">
+                {{#sections}}
+                <a href="{{url}}" class="kings-lesson-card">
+                    <img src="{{image}}" alt="">
+                    <div class="content">
+                        <h5>{{title}}</h5>
+                        <p>{{summary}}</p>
+                        <div class="meta"><span>{{readings}} reading</span><span>{{activities}} activity</span></div>
+                    </div>
+                </a>
+                {{/sections}}
+            </div>
+        </div>
+        <div class="col-lg-3">
+            <div class="kings-course-sidebar">
+                <div class="kings-sidebar-progress">
+                    <div class="progress"><div class="progress-bar bg-primary" style="width: {{progress}}%" role="progressbar" aria-valuenow="{{progress}}" aria-valuemin="0" aria-valuemax="100"></div></div>
+                    <small>{{progress}}% progress</small>
+                </div>
+                <h4>Quick links</h4>
+                <a href="{{assignmentsurl}}" class="kings-quick-link"><i class="icon fa fa-bell kings-icon kings-icon-bell" aria-hidden="true"></i>Assignments and deadlines</a>
+                <a href="{{forumsurl}}" class="kings-quick-link"><i class="icon fa fa-comments kings-icon kings-icon-forum" aria-hidden="true"></i>Discussion Forums</a>
+                <a href="{{resourcesurl}}" class="kings-quick-link"><i class="icon fa fa-book kings-icon kings-icon-book" aria-hidden="true"></i>Reading list</a>
+                <h4 class="mt-4">Upcoming events</h4>
+                {{#events}}
+                <div class="kings-event">
+                    <i class="icon fa fa-calendar kings-event-icon" aria-hidden="true"></i>
+                    <div><strong>{{name}}</strong><br><span class="kings-event-date">{{date}}</span></div>
+                </div>
+                {{/events}}
+            </div>
+        </div>
+    </div>
+</div>
