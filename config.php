@@ -3,10 +3,10 @@
 defined('MOODLE_INTERNAL') || die();
 
 $THEME->name         = 'kings_theme';
-$THEME->parents      = ['boost'];
+$THEME->parents      = ['boost']; // Uses Moodle's standard core base theme under the hood.
 $THEME->enable_dock  = false;
 
-// Load Boost preset SCSS plus this theme's SCSS (see lib.php).
+// Load the core preset SCSS plus this theme's SCSS (see lib.php).
 $THEME->scss = function($theme): string {
     return theme_kings_theme_get_main_scss_content($theme);
 };
@@ -21,7 +21,6 @@ $THEME->layouts = [
         'options'       => ['langmenu' => true],
     ],
 
-    // Everything else falls back to Boost's default layout.
     'default' => [
         'file'          => 'default.php',
         'regions'       => ['side-pre'],
