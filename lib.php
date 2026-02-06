@@ -19,10 +19,15 @@ define('THEME_KINGS_THEME_EVENTS_LIMIT', 5);
  * @return array keyed by identifier (e.g. 'label_lessons').
  */
 function theme_kings_theme_course_template_strings(): array {
+    global $CFG;
+
     return [
         'infomessage'      => "This course starts on Monday. You can view all of the course content now, but you will only be able to access the discussion forums on the scheduled day from 00:05 UTC*.",
         'tutorname'        => 'Dr Emma Carter',
         'tutorbio'         => "Hello, welcome to your King's College London online course. I teach at King's College London in the Department of Physics and Astronomy, specialising in planetary science and space exploration. I have over 12 years of experience in teaching and research, focusing on topics such as lunar geology, space mission design, and human exploration of the Moon. My work includes collaborations with international space agencies and contributions to research on lunar surface composition.\n\nIn addition to teaching, I have developed learning resources for space science and led workshops on the future of human spaceflight. I am passionate about helping students understand the scientific, technological, and societal challenges of exploring the Moon and beyond.\n\nI look forward to guiding you through this fascinating subject and supporting your learning journey.",
+        // Simple configurable image URL for the tutor profile picture.
+        // By default this points at theme/kings_theme/pix/tutor.png.
+        'tutorimage'       => $CFG->wwwroot . '/theme/kings_theme/pix/tutor.png',
         'label_lessons'    => 'Lessons',
         'label_quicklinks' => 'Quick links',
         'label_tutor'      => 'Meet the course tutor',

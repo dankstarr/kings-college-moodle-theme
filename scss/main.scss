@@ -67,19 +67,6 @@ body.pagelayout-mycourses .navbar {
     display: none !important;
 }
 
-/* Visually place Moodle's core course content inside the course-format panel */
-.pagelayout-course #region-main {
-    background: transparent;
-}
-.pagelayout-course #region-main > .course-content {
-    max-width: $kings-content-max-width;
-    width: 100%;
-    margin: 0 auto;
-    padding: 24px 48px 32px;
-    box-sizing: border-box;
-    background: transparent;
-}
-
 /* Lesson view: adjust header and core content alignment */
 .kings-lesson-view .course-format {
     min-height: auto;
@@ -367,6 +354,8 @@ body.pagelayout-mycourses .navbar {
     width: 75px;
     height: 75px;
     flex-shrink: 0;
+    border-radius: 50%;
+    object-fit: cover;
 }
 
 .course-format .profile-content {

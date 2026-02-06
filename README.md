@@ -16,7 +16,7 @@ A custom Moodle theme for the King's Digital Web Developer (Digital Education) i
 - **Layout vs. override:** I chose a **custom layout file** (`course.php`) instead of only overriding the Boost course template. The design needs a different page structure (full-width blue header, overlapping white content, sidebar, no Boost navbar). A dedicated layout gives full control over `<head>`, DOM order, and regions without fighting Boost’s default structure.
 - **Data source:** Sections, progress, and events should come from **real Moodle data** where possible: `get_fast_modinfo()` for sections, completion API for progress, and `core_calendar\local\api::get_action_events_by_course()` for upcoming events. That shows integration with Moodle rather than static mock content.
 - **CSS strategy:** One custom SCSS file (`scss/main.scss`) appended to Boost’s default preset so we keep Boost’s variables and base styles and only add/override what the design needs. No separate “additional” CSS files—everything lives in the theme.
-- **JavaScript:** The design didn’t require custom interactions (tabs are links; cards and sidebar are static). I relied on **Moodle core JS** by ensuring the layout outputs the expected DOM (`#page-wrapper`, `#page`, `#region-main`, `#user-notifications`, etc.) so notifications and other core scripts work. No custom JS was added.
+- **JavaScript:** Kept extremely light. I relied on **Moodle core JS** for almost everything, and added only a small inline script on lesson pages to rewrite breadcrumb course links so they stay on the lesson view instead of jumping back to the overview.
 - **Links:** Every nav item and quick link points to **real Moodle URLs** (course view, completion, participants, assignments, forums, grades, resources) so the theme is usable, not just a mock.
 
 ### Key decisions summary
@@ -34,14 +34,15 @@ A custom Moodle theme for the King's Digital Web Developer (Digital Education) i
 
 ## 2. What the theme does
 
-- **Course page:** Renders the Figma-style course view:
+- **Course page (overview):** Renders the Figma-style course view when you land on `/course/view.php?id=…` without a `section` parameter:
   - **Blue header** with horizontal nav: Course, Getting started, Completion, Participants, Checklist (all linked to real Moodle pages).
   - **White content area** overlapping the header, with course title and an info banner (icon + text).
   - **Lessons section:** Grid of section cards (image, title, summary, readings/activities count) from the actual course sections (section 0 and hidden sections excluded).
   - **Sidebar:** Progress bar (real completion %), Quick links (Assignments, Discussion Forums, Reading list), and Upcoming events (next 4 weeks, up to 5 events from the course calendar).
   - **Decorative strips:** Vertical coloured strips on the left and right edges (hidden on narrow screens).
+- **Lesson pages:** When you click into a specific section (`/course/view.php?id=…&section=N`), the same blue header and bands are shown but the middle of the page displays **standard Moodle lesson/topic content** inside the white panel (no custom overview cards or sidebar). A tiny JS helper keeps breadcrumb links pointing at section views instead of the plain course overview.
 - **Other pages:** Use Boost’s default layout (`default.php`), so the rest of Moodle looks unchanged.
-- **Styling:** Custom SCSS compiles with Boost; navbar is hidden on the course layout so the custom header is the only top bar.
+- **Styling:** Custom SCSS compiles with Boost; navbar is hidden on the course and mycourses layouts so the custom header is the only top bar. SCSS also visually pulls Moodle’s `course-content` into the same white box as the custom header so they feel like a single component.
 
 ---
 

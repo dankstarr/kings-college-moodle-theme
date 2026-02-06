@@ -5,16 +5,20 @@ defined('MOODLE_INTERNAL') || die();
 require_once($CFG->libdir . '/completionlib.php');
 require_once($CFG->libdir . '/modinfolib.php');
 
-$course  = $PAGE->course;
-$strings = theme_kings_theme_course_template_strings();
+$course   = $PAGE->course;
+$strings  = theme_kings_theme_course_template_strings();
 
 // Detect when we are viewing a specific section (lesson view).
 $sectionnum   = optional_param('section', null, PARAM_INT);
 $islessonview = ($sectionnum !== null);
 
+// Banner title: always show the course full name (e.g. "Moodle 5.1")
+// so the H1 stays consistent across overview and lesson pages.
+$bannerheading = format_string($course->fullname);
+
 // Context for the course header / overview template.
 $context = [
-    'coursename'       => format_string($course->fullname),
+    'coursename'       => $bannerheading,
     'progress'         => theme_kings_theme_get_course_progress($course),
     'sections'         => theme_kings_theme_get_course_sections($course),
     'events'           => [],
@@ -29,6 +33,7 @@ $context = [
     'infomessage'      => $strings['infomessage'],
     'tutorname'        => $strings['tutorname'],
     'tutorbio'         => nl2br($strings['tutorbio']),
+    'tutorimage'       => $strings['tutorimage'],
     'label_lessons'    => $strings['label_lessons'],
     'label_quicklinks' => $strings['label_quicklinks'],
     'label_tutor'      => $strings['label_tutor'],
@@ -99,5 +104,50 @@ echo '</div>'; // .course-format
 echo '</div></div></div></div></div>';
 
 echo $OUTPUT->standard_after_main_region_html();
+
+// On lesson pages, adjust breadcrumb course links so they go to lesson views instead of the overview.
+if ($islessonview) {
+    echo '<script>
+document.addEventListener("DOMContentLoaded", function() {
+    try {
+        var params = new URLSearchParams(window.location.search);
+        var section = params.get("section");
+        var links = document.querySelectorAll(".breadcrumb a[href*=\"/course/view.php\"]");
+        links.forEach(function(a) {
+            try {
+                var url = new URL(a.href, window.location.origin);
+                // If the link already has a section param, leave it alone.
+                if (url.searchParams.has("section")) {
+                    return;
+                }
+
+                var targetSection = section;
+
+                // If the link points to a specific section via hash (e.g. #section-2),
+                // convert that into an explicit ?section=2 parameter so the lesson layout is used.
+                if (url.hash && url.hash.indexOf("section-") !== -1) {
+                    var m = url.hash.match(/section-(\d+)/);
+                    if (m && m[1]) {
+                        targetSection = m[1];
+                    }
+                }
+
+                if (!targetSection) {
+                    return;
+                }
+
+                url.searchParams.set("section", targetSection);
+                a.href = url.toString();
+            } catch (e) {
+                // Ignore malformed URLs and keep default behaviour.
+            }
+        });
+    } catch (e) {
+        // Fail silently; breadcrumb will just use Moodle default.
+    }
+});
+</script>';
+}
+
 echo $OUTPUT->standard_end_of_body_html();
 echo '</body></html>';
