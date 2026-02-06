@@ -4,6 +4,8 @@ A custom Moodle theme for the King's Digital Web Developer (Digital Education) i
 
 **Figma reference:** [Web-Dev-task](https://www.figma.com/design/QOeF0F6UE0cauJAH5usJDo/Web-Dev-task?node-id=0-1&p=f&m=dev) (password: kd2026)
 
+**Related docs:** [README_IMPLEMENTATION.md](README_IMPLEMENTATION.md) – technical log of everything implemented and changed. [README_THINKING_PROCESS.md](README_THINKING_PROCESS.md) – steps, prompts, and fixes from the development process.
+
 ---
 
 ## 1. Approach and key decisions

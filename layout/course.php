@@ -1,54 +1,100 @@
 <?php
+// Custom course layout for King's theme (Figma-inspired Moon Course view).
 defined('MOODLE_INTERNAL') || die();
 
 require_once($CFG->libdir . '/completionlib.php');
+require_once($CFG->libdir . '/modinfolib.php');
 
-$course = $PAGE->course;
-$templatecontext = [
-    'coursename'     => format_string($course->fullname),
-    'progress'       => theme_kings_theme_get_course_progress($course),
-    'sections'      => theme_kings_theme_get_course_sections($course),
-    'events'         => [],
-    'courseurl'      => course_get_url($course)->out(false),
-    'completionurl'  => (new moodle_url('/course/completion.php', ['id' => $course->id]))->out(false),
-    'participantsurl'=> (new moodle_url('/user/index.php', ['id' => $course->id]))->out(false),
-    'assignmentsurl' => (new moodle_url('/mod/assign/index.php', ['id' => $course->id]))->out(false),
-    'forumsurl'      => (new moodle_url('/mod/forum/index.php', ['id' => $course->id]))->out(false),
-    'gradesurl'      => (new moodle_url('/grade/report/user/index.php', ['id' => $course->id]))->out(false),
-    'resourcesurl'   => (new moodle_url('/mod/resource/index.php', ['id' => $course->id]))->out(false),
+$course  = $PAGE->course;
+$strings = theme_kings_theme_course_template_strings();
+
+// Detect when we are viewing a specific section (lesson view).
+$sectionnum   = optional_param('section', null, PARAM_INT);
+$islessonview = ($sectionnum !== null);
+
+// Context for the course header / overview template.
+$context = [
+    'coursename'       => format_string($course->fullname),
+    'progress'         => theme_kings_theme_get_course_progress($course),
+    'sections'         => theme_kings_theme_get_course_sections($course),
+    'events'           => [],
+    'courseurl'        => course_get_url($course)->out(false),
+    'completionurl'    => (new moodle_url('/course/completion.php', ['id' => $course->id]))->out(false),
+    'participantsurl'  => (new moodle_url('/user/index.php', ['id' => $course->id]))->out(false),
+    'assignmentsurl'   => (new moodle_url('/mod/assign/index.php', ['id' => $course->id]))->out(false),
+    'forumsurl'        => (new moodle_url('/mod/forum/index.php', ['id' => $course->id]))->out(false),
+    'gradesurl'        => (new moodle_url('/grade/report/user/index.php', ['id' => $course->id]))->out(false),
+    'resourcesurl'     => (new moodle_url('/mod/resource/index.php', ['id' => $course->id]))->out(false),
+    'downloadsurl'     => (new moodle_url('/course/view.php', ['id' => $course->id]))->out(false),
+    'infomessage'      => $strings['infomessage'],
+    'tutorname'        => $strings['tutorname'],
+    'tutorbio'         => nl2br($strings['tutorbio']),
+    'label_lessons'    => $strings['label_lessons'],
+    'label_quicklinks' => $strings['label_quicklinks'],
+    'label_tutor'      => $strings['label_tutor'],
+    'label_events'     => $strings['label_events'],
+    'label_progress'   => $strings['label_progress'],
+    'nav_course'       => $strings['nav_course'],
+    'nav_getting_started' => $strings['nav_getting_started'],
+    'nav_completion'   => $strings['nav_completion'],
+    'nav_participants' => $strings['nav_participants'],
+    'nav_checklist'    => $strings['nav_checklist'],
+    'link_assignments' => $strings['link_assignments'],
+    'link_forums'      => $strings['link_forums'],
+    'link_reading'     => $strings['link_reading'],
+    'link_downloads'   => $strings['link_downloads'],
+    'meta_reading'     => $strings['meta_reading'],
+    'meta_activity'    => $strings['meta_activity'],
+    'nav_site_title'   => $strings['nav_site_title'],
+    'islessonview'     => $islessonview,
 ];
 
-// Upcoming events (course calendar) - pass course object
-$events = \core_calendar\local\api::get_action_events_by_course(
-    $course,
-    time(),
-    time() + WEEKSECS * 4,
-    5
-);
-foreach ($events as $event) {
-    $templatecontext['events'][] = [
-        'name' => format_string($event->name),
-        'date' => userdate($event->timestart, '%d %b, %H:%M')
-    ];
+// Upcoming events (course calendar). Wrap in try-catch for core API compatibility.
+try {
+    $events = \core_calendar\local\api::get_action_events_by_course(
+        $course,
+        time(),
+        time() + WEEKSECS * THEME_KINGS_THEME_EVENTS_WEEKS_AHEAD,
+        THEME_KINGS_THEME_EVENTS_LIMIT
+    );
+    foreach ($events as $event) {
+        $context['events'][] = [
+            'name' => format_string($event->name),
+            'date' => userdate($event->timestart, '%d %b, %H:%M'),
+        ];
+    }
+} catch (\Throwable $e) {
+    // Leave $context['events'] as [] so the page still renders.
 }
 
-// Full page structure so CSS and JS load (theme requires <head> with standard_head_html).
-echo $OUTPUT->doctype() . '<html ' . $OUTPUT->htmlattributes() . '><head>';
+// Full page structure so CSS and JS load (requires standard_head_html / end_of_body_html).
+echo $OUTPUT->doctype();
+echo '<html ' . $OUTPUT->htmlattributes() . '><head>';
+echo '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Source+Sans+Pro:wght@400;600;700&display=swap">';
 echo '<title>' . s($OUTPUT->page_title()) . '</title>';
-echo '<link rel="shortcut icon" href="' . s($OUTPUT->favicon()) . '" />' . $OUTPUT->standard_head_html();
+echo '<link rel="shortcut icon" href="' . s($OUTPUT->favicon()) . '" />';
+echo $OUTPUT->standard_head_html();
 echo '<meta name="viewport" content="width=device-width, initial-scale=1.0"></head>';
-echo '<body ' . $OUTPUT->body_attributes([]) . '>' . $OUTPUT->standard_top_of_body_html();
 
-// Required DOM structure for Moodle core JS (notification, reactive, message drawer, process monitor).
-echo '<div id="page-wrapper" class="d-print-block"><div id="page" class="container-fluid d-print-block" data-region="mainpage">';
-echo '<div id="page-content" class="row pb-3 d-print-block"><div id="region-main-box" class="col-12"><div id="region-main">';
+$bodyclasses = $islessonview ? ['kings-lesson-view'] : ['kings-course-view'];
+echo '<body ' . $OUTPUT->body_attributes($bodyclasses) . '>';
+echo $OUTPUT->standard_top_of_body_html();
+
+// Required DOM structure for Moodle core JS (notifications, message drawer, etc.).
+echo '<div id="page-wrapper" class="d-print-block">';
+echo '<div id="page" class="container-fluid d-print-block" data-region="mainpage">';
+echo '<div id="page-content" class="row pb-3 d-print-block">';
+echo '<div id="region-main-box" class="col-12"><div id="region-main">';
 echo '<span id="user-notifications" aria-live="polite"></span>';
 
-// Kings course template (tabs, progress, sections, sidebar).
-echo $OUTPUT->render_from_template('theme_kings_theme/course', $templatecontext);
-
-// The **main content placeholder is required** in layout files.
+// Main course wrapper so both the custom header and Moodle content share the same white panel.
+echo '<div class="course-format" role="main">';
+// King's course template (tabs, overview header, sidebar).
+echo $OUTPUT->render_from_template('theme_kings_theme/course', $context);
+// The standard Moodle course content placeholder (required by core).
+// Always call this here so the codingerror goes away.
 echo $OUTPUT->main_content();
+echo '</div>'; // .course-format
 
 echo '</div></div></div></div></div>';
 

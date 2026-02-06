@@ -1,52 +1,168 @@
-<header class="kings-course-header">
-    <nav class="kings-course-nav">
-        <a href="{{courseurl}}" class="kings-nav-link active">Course</a>
-        <a href="{{courseurl}}" class="kings-nav-link">Getting started</a>
-        <a href="{{completionurl}}" class="kings-nav-link">Completion</a>
-        <a href="{{participantsurl}}" class="kings-nav-link">Participants</a>
-        <a href="{{gradesurl}}" class="kings-nav-link">Checklist</a>
-    </nav>
-</header>
-<div class="kings-course-content container-fluid">
-    <div class="mt-3"><h2>{{coursename}}</h2></div>
-    <div class="kings-course-info">
-        <span class="kings-info-icon" aria-hidden="true">ℹ</span>
-        <div>This course starts on Monday. You can view all of the course content now, but you will only be able to access the discussion forums on the scheduled day from 00:05 UTC*.</div>
-    </div>
-    <div class="row">
-        <div class="col-lg-9">
-            <h3 class="kings-lessons-title">Lessons</h3>
-            <div class="kings-lessons-grid">
-                {{#sections}}
-                <a href="{{url}}" class="kings-lesson-card">
-                    <img src="{{image}}" alt="">
-                    <div class="content">
-                        <h5>{{title}}</h5>
-                        <p>{{summary}}</p>
-                        <div class="meta"><span>{{readings}} reading</span><span>{{activities}} activity</span></div>
-                    </div>
+    <div class="bg-top"></div>
+    <div class="bg-bottom"></div>
+
+    <!-- Banner -->
+    <div class="banner">
+        <div class="banner-inner">
+            <!-- Navigation -->
+            <nav class="tertiary-navigation" aria-label="{{nav_site_title}}">
+                <a href="{{courseurl}}" class="menu-item active">
+                    <span class="menu-text">{{nav_course}}</span>
                 </a>
-                {{/sections}}
-            </div>
-        </div>
-        <div class="col-lg-3">
-            <div class="kings-course-sidebar">
-                <div class="kings-sidebar-progress">
-                    <div class="progress"><div class="progress-bar bg-primary" style="width: {{progress}}%" role="progressbar" aria-valuenow="{{progress}}" aria-valuemin="0" aria-valuemax="100"></div></div>
-                    <small>{{progress}}% progress</small>
-                </div>
-                <h4>Quick links</h4>
-                <a href="{{assignmentsurl}}" class="kings-quick-link"><i class="icon fa fa-bell kings-icon kings-icon-bell" aria-hidden="true"></i>Assignments and deadlines</a>
-                <a href="{{forumsurl}}" class="kings-quick-link"><i class="icon fa fa-comments kings-icon kings-icon-forum" aria-hidden="true"></i>Discussion Forums</a>
-                <a href="{{resourcesurl}}" class="kings-quick-link"><i class="icon fa fa-book kings-icon kings-icon-book" aria-hidden="true"></i>Reading list</a>
-                <h4 class="mt-4">Upcoming events</h4>
-                {{#events}}
-                <div class="kings-event">
-                    <i class="icon fa fa-calendar kings-event-icon" aria-hidden="true"></i>
-                    <div><strong>{{name}}</strong><br><span class="kings-event-date">{{date}}</span></div>
-                </div>
-                {{/events}}
-            </div>
+                <a href="{{courseurl}}" class="menu-item">
+                    <span class="menu-text">{{nav_getting_started}}</span>
+                </a>
+                <a href="{{completionurl}}" class="menu-item">
+                    <span class="menu-text">{{nav_completion}}</span>
+                </a>
+                <a href="{{participantsurl}}" class="menu-item">
+                    <span class="menu-text">{{nav_participants}}</span>
+                </a>
+                <a href="{{gradesurl}}" class="menu-item">
+                    <span class="menu-text">{{nav_checklist}}</span>
+                </a>
+            </nav>
+
+            <!-- Course Title -->
+            <h1 class="course-title">{{coursename}}</h1>
         </div>
     </div>
-</div>
+
+    {{^islessonview}}
+    <!-- Main Container: ONLY on main course page -->
+    <div class="container">
+        <div class="container-flex">
+            <div class="main-content">
+                    <!-- Lessons Section -->
+                    <section class="lessons" aria-labelledby="lessons-heading">
+                        <!-- Alert -->
+                        <div class="alert">
+                            <div class="alert-icon" aria-hidden="true">
+                                <svg viewBox="0 0 20 20" fill="none" role="presentation">
+                                    <path fill-rule="evenodd" clip-rule="evenodd" d="M10 0C15.5228 0 20 4.47715 20 10C20 15.5228 15.5228 20 10 20C4.47715 20 0 15.5228 0 10C0 4.47715 4.47715 0 10 0ZM10 9C9.44772 9 9 9.44772 9 10V14.5C9 15.0523 9.44772 15.5 10 15.5C10.5523 15.5 11 15.0523 11 14.5V10C11 9.44772 10.5523 9 10 9ZM10 5C9.44772 5 9 5.44772 9 6C9 6.55228 9.44772 7 10 7C10.5523 7 11 6.55228 11 6C11 5.44772 10.5523 5 10 5Z" fill="#005AD2"/>
+                                </svg>
+                            </div>
+                            <p class="alert-text">{{infomessage}}</p>
+                        </div>
+
+                        <!-- Lessons Heading -->
+                        <h2 id="lessons-heading" class="heading">{{label_lessons}}</h2>
+
+                        <!-- Cards -->
+                        <div class="cards">
+                            {{#sections}}
+                            <a href="{{url}}" class="card">
+                                <img src="{{image}}" alt="" class="card-image">
+                                <div class="card-content">
+                                    <div>
+                                        <h3 class="card-title">{{title}}</h3>
+                                        <div class="card-subtitle">
+                                            <div class="tag-with-icon">
+                                                <svg class="tag-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                                                    <path d="M11.8083 4.16667L15.8333 8.19167V15.8333H4.16667V4.16667H11.8083ZM11.8083 2.5H4.16667C3.25 2.5 2.5 3.25 2.5 4.16667V15.8333C2.5 16.75 3.25 17.5 4.16667 17.5H15.8333C16.75 17.5 17.5 16.75 17.5 15.8333V8.19167C17.5 7.75 17.325 7.325 17.0083 7.01667L12.9833 2.99167C12.675 2.675 12.25 2.5 11.8083 2.5ZM5.83333 12.5H14.1667V14.1667H5.83333V12.5ZM5.83333 9.16667H14.1667V10.8333H5.83333V9.16667ZM5.83333 5.83333H11.6667V7.5H5.83333V5.83333Z" fill="#6B7280"/>
+                                                </svg>
+                                                <span class="tag-text">{{readings}}{{meta_reading}}</span>
+                                            </div>
+                                            <div class="tag-with-icon">
+                                                <svg class="tag-icon" viewBox="0 0 16.6667 16.6667" fill="none" aria-hidden="true">
+                                                    <path fill-rule="evenodd" clip-rule="evenodd" d="M4.9825 9.16667V10.8333H1.66667V15H5.83333V13.3333H7.5V15.8333C7.5 16.2612 7.17881 16.613 6.76396 16.6611L6.66667 16.6667H0.833333C0.405417 16.6667 0.0536651 16.3455 0.00559807 15.9306L0 15.8333V10C0 9.57208 0.321186 9.22033 0.736039 9.17226L0.833333 9.16667H4.9825ZM13.3485 1.91723L16.4161 4.9848C16.7502 5.31889 16.7502 5.86055 16.4161 6.19463L10.3613 12.2494C10.2009 12.4099 9.98327 12.5 9.75638 12.5H6.68881C6.21634 12.5 5.83333 12.117 5.83333 11.6445V8.57695C5.83333 8.35006 5.92346 8.13247 6.0839 7.97203L12.1387 1.91723C12.4728 1.58315 13.0144 1.58315 13.3485 1.91723ZM12.7436 3.73198L7.54429 8.9313V10.789H9.40203L14.6014 5.58972L12.7436 3.73198ZM6.66667 0C7.09458 0 7.44633 0.321186 7.4944 0.736039L7.5 0.833333V5L5 7.5C4.54 7.5 4.16667 7.12667 4.16667 6.66667C4.16667 6.20667 4.54 5.83333 5 5.83333H5.83333V4.16667H5C4.54 4.16667 4.16667 3.79333 4.16667 3.33333C4.16667 2.87333 4.54 2.5 5 2.5H5.83333V1.66667H1.66667V7.5H0V0.833333C0 0.405417 0.321186 0.0536651 0.736039 0.00559807L0.833333 0H6.66667Z" fill="#6B7280"/>
+                                                </svg>
+                                                <span class="tag-text">{{activities}}{{meta_activity}}</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <p class="card-description">{{summary}}</p>
+                                </div>
+                            </a>
+                            {{/sections}}
+                        </div>
+                    </section>
+
+                    <!-- Tutor Section -->
+                    <section class="tutor" aria-labelledby="tutor-heading">
+                        <h2 id="tutor-heading" class="heading">{{label_tutor}}</h2>
+                        <div class="profile">
+                            <svg class="profile-avatar" viewBox="0 0 75 75" fill="none" aria-hidden="true">
+                                <circle cx="37.5" cy="37.5" r="37" fill="#D9D9D9" stroke="#9CA3AF"/>
+                            </svg>
+                            <div class="profile-content">
+                                <h3 class="profile-name">{{tutorname}}</h3>
+                                <div class="profile-bio">
+                                    {{{tutorbio}}}
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- Sidebar -->
+                <aside class="sidebar" aria-label="{{label_quicklinks}}, {{label_events}}">
+                    <!-- Progress Bar -->
+                    <div class="progress-bar">
+                        <div class="progress-track" role="progressbar" aria-valuenow="{{progress}}" aria-valuemin="0" aria-valuemax="100">
+                            <div class="progress-fill" style="width: {{progress}}%;"></div>
+                        </div>
+                        <p class="progress-text">{{progress}}{{label_progress}}</p>
+                    </div>
+
+                    <!-- Quick Links -->
+                    <div class="quick-links">
+                        <h3 class="section-title">{{label_quicklinks}}</h3>
+                        <div class="links-list">
+                            <a href="{{assignmentsurl}}" class="link-item">
+                                <div class="link-icon-wrapper pink">
+                                    <svg class="link-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                                        <path d="M10 18.125C10.9167 18.125 11.6667 17.375 11.6667 16.4583H8.33333C8.33333 17.375 9.08333 18.125 10 18.125ZM15 13.125V8.95833C15 6.4 13.6417 4.25833 11.25 3.69167V3.125C11.25 2.43333 10.6917 1.875 10 1.875C9.30833 1.875 8.75 2.43333 8.75 3.125V3.69167C6.36667 4.25833 5 6.39167 5 8.95833V13.125L3.33333 14.7917V15.625H16.6667V14.7917L15 13.125ZM13.3333 13.9583H6.66667V8.95833C6.66667 6.89167 7.925 5.20833 10 5.20833C12.075 5.20833 13.3333 6.89167 13.3333 8.95833V13.9583ZM6.31667 3.19167L5.125 2C3.125 3.525 1.80833 5.875 1.69167 8.54167H3.35833C3.48333 6.33333 4.61667 4.4 6.31667 3.19167ZM16.6417 8.54167H18.3083C18.1833 5.875 16.8667 3.525 14.875 2L13.6917 3.19167C15.375 4.4 16.5167 6.33333 16.6417 8.54167Z" fill="#BE185D"/>
+                                    </svg>
+                                </div>
+                                <span class="link-text">{{link_assignments}}</span>
+                            </a>
+                            <a href="{{forumsurl}}" class="link-item">
+                                <div class="link-icon-wrapper blue">
+                                    <svg class="link-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                                        <path d="M12.5 3.33333V9.16667H4.30833L3.33333 10.1417V3.33333H12.5ZM13.3333 1.66667H2.5C2.04167 1.66667 1.66667 2.04167 1.66667 2.5V14.1667L5 10.8333H13.3333C13.7917 10.8333 14.1667 10.4583 14.1667 10V2.5C14.1667 2.04167 13.7917 1.66667 13.3333 1.66667ZM17.5 5H15.8333V12.5H5V14.1667C5 14.625 5.375 15 5.83333 15H15L18.3333 18.3333V5.83333C18.3333 5.375 17.9583 5 17.5 5Z" fill="#1D4ED8"/>
+                                    </svg>
+                                </div>
+                                <span class="link-text">{{link_forums}}</span>
+                            </a>
+                            <a href="{{resourcesurl}}" class="link-item">
+                                <div class="link-icon-wrapper orange">
+                                    <svg class="link-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                                        <path d="M3.33333 5H1.66667V16.6667C1.66667 17.5833 2.41667 18.3333 3.33333 18.3333H15V16.6667H3.33333V5ZM16.6667 1.66667H6.66667C5.75 1.66667 5 2.41667 5 3.33333V13.3333C5 14.25 5.75 15 6.66667 15H16.6667C17.5833 15 18.3333 14.25 18.3333 13.3333V3.33333C18.3333 2.41667 17.5833 1.66667 16.6667 1.66667ZM14.1667 3.33333V7.5L13.3333 6.875L12.5 7.5V3.33333H14.1667ZM16.6667 13.3333H6.66667V3.33333H10.8333V10.8333L13.3333 8.95833L15.8333 10.8333V3.33333H16.6667V13.3333Z" fill="#C2410C"/>
+                                    </svg>
+                                </div>
+                                <span class="link-text">{{link_reading}}</span>
+                            </a>
+                            <a href="{{downloadsurl}}" class="link-item">
+                                <div class="link-icon-wrapper blue">
+                                    <svg class="link-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                                        <path d="M10 0C10.4602 0 10.8333 0.373096 10.8333 0.833333V11.1785L14.0892 7.9225C14.4143 7.59741 14.9433 7.59741 15.2684 7.9225C15.5935 8.24759 15.5935 8.77655 15.2684 9.10164L10.5892 13.7808C10.2641 14.1059 9.73514 14.1059 9.41005 13.7808L4.73088 9.10164C4.40579 8.77655 4.40579 8.24759 4.73088 7.9225C5.05597 7.59741 5.58493 7.59741 5.91002 7.9225L9.16667 11.1785V0.833333C9.16667 0.373096 9.53976 0 10 0Z" fill="#1D4ED8"/>
+                                        <path d="M1.66667 12.5C2.1269 12.5 2.5 12.8731 2.5 13.3333V16.6667H17.5V13.3333C17.5 12.8731 17.8731 12.5 18.3333 12.5C18.7936 12.5 19.1667 12.8731 19.1667 13.3333V17.5C19.1667 17.9602 18.7936 18.3333 18.3333 18.3333H1.66667C1.20643 18.3333 0.833333 17.9602 0.833333 17.5V13.3333C0.833333 12.8731 1.20643 12.5 1.66667 12.5Z" fill="#1D4ED8"/>
+                                    </svg>
+                                </div>
+                                <span class="link-text">{{link_downloads}}</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Upcoming Events -->
+                    <div class="upcoming-events">
+                        <h3 class="section-title">{{label_events}}</h3>
+                        <div class="events-list">
+                            {{#events}}
+                            <div class="event-item">
+                                <div class="event-header">
+                                    <svg class="link-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                                        <path d="M12.5 3.33333V9.16667H4.30833L3.33333 10.1417V3.33333H12.5ZM13.3333 1.66667H2.5C2.04167 1.66667 1.66667 2.04167 1.66667 2.5V14.1667L5 10.8333H13.3333C13.7917 10.8333 14.1667 10.4583 14.1667 10V2.5C14.1667 2.04167 13.7917 1.66667 13.3333 1.66667ZM17.5 5H15.8333V12.5H5V14.1667C5 14.625 5.375 15 5.83333 15H15L18.3333 18.3333V5.83333C18.3333 5.375 17.9583 5 17.5 5Z" fill="#374151"/>
+                                    </svg>
+                                    <span class="event-title">{{name}}</span>
+                                </div>
+                                <p class="event-time">{{date}}</p>
+                            </div>
+                            {{/events}}
+                        </div>
+                    </div>
+                </aside>
+        </div>
+    </div>
+    {{/islessonview}}

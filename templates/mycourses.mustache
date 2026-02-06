@@ -1,0 +1,28 @@
+<div class="course-format" role="main">
+    <div class="bg-top"></div>
+    <div class="bg-bottom"></div>
+
+    <!-- Banner -->
+    <div class="banner">
+        <div class="banner-inner">
+            <!-- Navigation -->
+            <nav class="tertiary-navigation" aria-label="{{nav_site_title}}">
+                <a href="{{mycoursesurl}}" class="menu-item active">
+                    <span class="menu-text">{{nav_mycourses}}</span>
+                </a>
+                <a href="{{dashboardurl}}" class="menu-item">
+                    <span class="menu-text">{{nav_dashboard}}</span>
+                </a>
+            </nav>
+
+            <!-- Page Title -->
+            <h1 class="course-title">{{pageheading}}</h1>
+        </div>
+    </div>
+
+    <!-- Main Container: embed Moodle's My courses content inside the Moon layout -->
+    <div class="container">
+        {{{maincontent}}}
+    </div>
+</div>
+
