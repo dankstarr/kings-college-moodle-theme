@@ -51,7 +51,6 @@ function theme_kings_theme_course_template_strings(): array {
 }
 
 /**
- * Load Boost's default preset SCSS plus the King's theme SCSS.
  *
  * @param \theme_config $theme theme instance (unused but kept for signature).
  * @return string compiled SCSS source.
@@ -59,7 +58,6 @@ function theme_kings_theme_course_template_strings(): array {
 function theme_kings_theme_get_main_scss_content(\theme_config $theme): string {
     global $CFG;
 
-    // Start from Boost's default preset so we inherit core styling.
     $scss = file_get_contents($CFG->dirroot . '/theme/boost/scss/preset/default.scss');
 
     // Append this theme's custom SCSS.
